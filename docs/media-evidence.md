@@ -11,6 +11,7 @@ Turunan ini disiapkan untuk review lokal. Arsip asli dan sertifikat tetap di rua
 | depth-input.webp, depth-plane.webp | Screenshot depth + RViz | Dua crop dari tangkapan layar yang sama menampilkan bagian citra kedalaman dan visualisasi bidang beserta panah. Caption menyebut depth camera karena label perangkat dalam wawancara dan screenshot berbeda. |
 | incheon.webp | Foto dokumentasi grup di Incheon | Review foto dengan spanduk tim. Hak penerbit dan fotografer perlu dikonfirmasi. |
 | singapore.webp | Foto dokumentasi RoboRoarZ | Frame utuh dengan footer institusi. Bukti keikutsertaan dalam konteks tim. |
+| robo-soccer-arena.webp, robo-soccer-arena.mp4 | Tangkapan game Robo Soccer Arena 3D milik pemilik | Laga 5 lawan 5 yang seluruh robotnya digerakkan AI, tanpa suara. Direkam langsung dari game, bukan rekaman robot fisik. Game tersedia di https://robo-soccer-arena.web.app |
 | portrait.webp | Foto personal dari folder profil | Crop potret 209 × 270, hanya satu wajah terlihat. Perlu persetujuan pemilik untuk crop final dan kredit. |
 | open-sans-condensed-bold.ttf | Paket board | Lisensi tersedia di Open-Sans-license.txt dan Apache-2.0.txt. |
 

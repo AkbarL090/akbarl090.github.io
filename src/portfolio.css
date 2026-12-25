@@ -273,3 +273,8 @@ footer .footer-name {font-size:clamp(60px,9vw,155px);text-transform:uppercase}
  }
 }
 .readout small {display:block;font:.77rem/1.5 var(--mono);margin-bottom:3px;color:#435146}
+
+/* Robo Soccer Arena gameplay capture */
+.arena-evidence video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111}
+.arena-evidence figcaption {padding:8px 0;color:var(--soft)}
+.arena-links {display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}

@@ -154,7 +154,7 @@ try{
   assert.notEqual(await phone.getByLabel('Ball across field').inputValue(),'156')
   await touchBrowser.close()
   passed('Touch photo control and Work navigation at 390 px')
-  for(const slug of ['goalkeeper','localization','surface-inclination','smorphi','humanoid-motion']){
+  for(const slug of ['goalkeeper','localization','surface-inclination','smorphi','humanoid-motion','robo-soccer-arena']){
     await page.setViewportSize({width:1440,height:900})
     await page.goto(origin+'/work/'+slug)
     await page.locator('.case-lead').waitFor()

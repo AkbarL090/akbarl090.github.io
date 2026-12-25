@@ -21,9 +21,9 @@ function Hero(){
 
 function SelectedWork(){
   const [active,setActive]=useState(0)
-  const previews=['localization.webp','depth-plane.webp','singapore.webp']
-  const captions=['Particle distribution on the pitch','Plane fit from a depth frame','Polibatam team at RoboRoarZ']
-  return <section id="work"><div className="section-rule"><h2>Selected work</h2><span>Match Notebook / 01—05</span></div>
+  const previews=['localization.webp','depth-plane.webp','singapore.webp',undefined,'robo-soccer-arena.webp']
+  const captions=['Particle distribution on the pitch','Plane fit from a depth frame','Polibatam team at RoboRoarZ',undefined,'Five against five, all robots on AI']
+  return <section id="work"><div className="section-rule"><h2>Selected work</h2><span>Match Notebook / 01—06</span></div>
     <article className="feature-story"><div><p className="kicker">01 / Featured field note</p><h3><a href={workUrl(work[0])}>When should<br/>a goalkeeper move<em>?</em></a></h3><a className="text-link" href={workUrl(work[0])}>Explore the strategy ↗</a></div>
     <div className="story-film"><p className="film-label">Barelang FC · Field recording</p><Filmstrip/><details><summary>Read the field note</summary><p>I use estimated ball distance and head pan and tilt to decide when the keeper should act. These three moments show the robot on the field.</p></details></div></article>
     <div className="work-spread"><figure className="project-preview" key={active}>{previews[active]?<><img loading="lazy" src={'/media/'+previews[active]} alt={captions[active]}/><figcaption>{captions[active]}</figcaption></>:<><strong>Get up.<br/>Kick. Dive.</strong><figcaption>Motion routines · Personal account</figcaption></>}</figure><div className="work-index">{work.slice(1).map((s,i)=><a onMouseEnter={()=>setActive(i)} onFocus={()=>setActive(i)} key={s.slug} href={workUrl(s)}><small>0{i+2}</small><strong>{s.name}</strong><span>{s.discipline}</span><b aria-hidden="true">↗</b></a>)}</div></div>

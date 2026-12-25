@@ -2,6 +2,8 @@
 
 Phase 5 · Portfolio engineering interaktif berbahasa Inggris. Homepage memperkenalkan Akbar melalui potret, pekerjaan di Barelang FC, dan perjalanan robotika sejak 2024. Lima studi kasus memiliki URL sendiri. Tiga demo menjelaskan keputusan keeper, estimasi pose, dan kemiringan bidang dengan data sintetis.
 
+Tambahan 25 Desember 2026: studi keenam, [Robo Soccer Arena 3D](https://robo-soccer-arena.web.app), game sepak bola robot di browser. Halamannya ada di /work/robo-soccer-arena.
+
 ## Menjalankan
 
 Gunakan Node.js 22.23.5, lalu jalankan dari root checkout.

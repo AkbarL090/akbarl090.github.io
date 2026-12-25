@@ -1,7 +1,7 @@
 ﻿import {Filmstrip} from './Filmstrip'
 import {useEffect,useRef,useState} from 'react'
 import { KeeperDemo, LocalizationDemo, DepthDemo } from './Demos'
-import { frames, smorphiResult, work, workUrl, type Study } from './work'
+import { arenaGame, arenaSource, frames, smorphiResult, work, workUrl, type Study } from './work'
 
 function Recording(){
   const ref=useRef<HTMLVideoElement>(null)
@@ -17,6 +17,7 @@ function Recording(){
 function Evidence({slug}:{slug:Study['slug']}){
   if(slug==='goalkeeper')return <Recording/>
   if(slug==='humanoid-motion')return <div className="routine-list">{['Get-up','Kicking','Diving','Archery'].map((name,i)=><div key={name}><span>{name}</span><small>{['Recovery','Soccer','Soccer','FIRA'][i]}</small></div>)}</div>
+  if(slug==='robo-soccer-arena')return <div className="arena-evidence"><figure><video controls muted playsInline preload="none" width="960" height="540" poster="/media/robo-soccer-arena.webp" src="/media/robo-soccer-arena.mp4" aria-label="Silent gameplay capture of Robo Soccer Arena 3D"/><figcaption>Gameplay capture · Both teams on AI · Silent</figcaption></figure><p className="arena-links"><a className="source-link" href={arenaGame}>Play in the browser ↗</a><a className="source-link" href={arenaSource}>Read the source ↗</a></p></div>
   const sources=slug==='surface-inclination'?[['depth-input','Depth input · sensor view'],['depth-plane','Plane fit · surface and normal']]:slug==='localization'?[['localization','Field view · original localization capture']]:[['singapore','Politeknik Negeri Batam at RoboRoarZ Singapore']]
   return <div className={'evidence-images '+slug}>{sources.map(([file,label])=><figure key={file}><img src={'/media/'+file+'.webp'} alt={label}/><figcaption>{label}</figcaption></figure>)}</div>
 }
