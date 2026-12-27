@@ -64,15 +64,16 @@ export const journey: { period: Text; entries: Entry[] }[] = [
   },
 ]
 
-type Skill = { name: Text; items: Text }
+/** `part` adalah bagian tubuh robot yang menyala saat keahlian disorot, dari kaki (0) sampai kepala (1). */
+type Skill = { name: Text; items: Text; part: [number, number] }
 export const skills: { left: Skill[]; right: Skill[] } = {
   left: [
-    { name: both('Hardware'), items: both('Depth camera, Jetson Xavier, Radxa') },
-    { name: { en: 'Embedded systems', id: 'Sistem tertanam' }, items: both('Arduino, ESP32, ESP8266') },
-    { name: { en: 'Software and tools', id: 'Perangkat lunak dan alat' }, items: both('Ubuntu, MuJoCo, RViz, PyQt5, Git, Vite') },
+    { name: both('Hardware'), items: both('Depth camera, Jetson Xavier, Radxa'), part: [0.86, 1] },
+    { name: { en: 'Embedded systems', id: 'Sistem tertanam' }, items: both('Arduino, ESP32, ESP8266'), part: [0.52, 0.86] },
+    { name: { en: 'Software and tools', id: 'Perangkat lunak dan alat' }, items: both('Ubuntu, MuJoCo, RViz, PyQt5, Git, Vite'), part: [0, 1] },
   ],
   right: [
-    { name: { en: 'Programming', id: 'Pemrograman' }, items: both('Python, C++, JavaScript, TypeScript, Lua') },
-    { name: { en: 'Robotics', id: 'Robotika' }, items: { en: 'ROS 2, inverse kinematics, odometry, particle filter, RANSAC', id: 'ROS 2, inverse kinematics, odometri, particle filter, RANSAC' } },
+    { name: { en: 'Programming', id: 'Pemrograman' }, items: both('Python, C++, JavaScript, TypeScript, Lua'), part: [0.52, 0.86] },
+    { name: { en: 'Robotics', id: 'Robotika' }, items: { en: 'ROS 2, inverse kinematics, odometry, particle filter, RANSAC', id: 'ROS 2, inverse kinematics, odometri, particle filter, RANSAC' }, part: [0, 0.52] },
   ],
 }
