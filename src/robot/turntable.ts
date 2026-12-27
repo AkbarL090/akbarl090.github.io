@@ -9,8 +9,8 @@ const STEP = 360 / FRAMES
 export type Turntable = {
   /** Sudut pilihan pengunjung dalam derajat. */
   turnTo: (degrees: number) => void
-  /** Simpangan kecil dari pointer atau scroll. */
-  lean: (source: 'pointer' | 'scroll', degrees: number) => void
+  /** Simpangan karena robot mengikuti bola atau halaman digulir. */
+  lean: (source: 'ball' | 'scroll', degrees: number) => void
   drag: (degrees: number) => void
   release: (velocity: number) => void
   load: () => void
@@ -24,7 +24,7 @@ export function createTurntable(canvas: HTMLCanvasElement, frameUrl: (index: num
   // Ponsel memuat setiap gambar kedua.
   const stride = small ? 2 : 1
   const images = new Map<number, HTMLImageElement>()
-  const lean = { pointer: 0, scroll: 0 }
+  const lean = { ball: 0, scroll: 0 }
   let target = 0, shown = 0, momentum = 0, frame = 0, last = 0, drawn = -1, loading = false, disposed = false
 
   const wrap = (value: number) => ((value % 360) + 360) % 360
@@ -58,7 +58,7 @@ export function createTurntable(canvas: HTMLCanvasElement, frameUrl: (index: num
       momentum *= Math.exp(-3.2 * delta)
       onTurn(wrap(target))
     } else momentum = 0
-    const goal = target + lean.pointer + lean.scroll
+    const goal = target + lean.ball + lean.scroll
     shown = still.matches ? goal : goal + (shown - goal) * Math.exp(-9 * delta)
     if (Math.abs(goal - shown) < 0.4) shown = goal
     paint()
@@ -96,7 +96,7 @@ export function createTurntable(canvas: HTMLCanvasElement, frameUrl: (index: num
       target += change
       ask()
     },
-    lean(source, degrees) { if (!still.matches) { lean[source] = degrees; ask() } },
+    lean(source, degrees) { if (!still.matches && Math.abs(lean[source] - degrees) > 0.5) { lean[source] = degrees; ask() } },
     drag(degrees) { momentum = 0; target += degrees; onTurn(wrap(target)); ask() },
     release(velocity) { momentum = still.matches ? 0 : Math.max(-540, Math.min(540, velocity)); ask() },
     load,
