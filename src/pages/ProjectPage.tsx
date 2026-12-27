@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { project, projectPath, projects, type Slug } from '../content/projects'
 import { useSite, type Text } from '../content/text'
 import { DepthDemo } from '../projects/DepthDemo'
+import { Fade } from '../ui/Fade'
 import { KeeperDemo } from '../projects/KeeperDemo'
 import { LocalizationDemo } from '../projects/LocalizationDemo'
 import { Recording } from '../projects/Recording'
@@ -66,7 +67,7 @@ export default function ProjectPage({ slug }: { slug: Slug }) {
   return (
     <>
       <main id="content">
-        <div className="stage text-mist">
+        <div className="stage fade-grid text-mist">
           <Header path={projectPath(slug)} />
           <div className="shell flex flex-col gap-5 pb-14 pt-8 lg:pb-18 lg:pt-14">
             <p><a className="link text-fog" href={page('#projects')}>{t({ en: 'All projects', id: 'Semua proyek' })}</a></p>
@@ -74,7 +75,8 @@ export default function ProjectPage({ slug }: { slug: Slug }) {
             <p className="text-xl">{t(item.name)}</p>
           </div>
         </div>
-        <div className="shell grid items-start gap-10 py-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16 lg:py-20">
+        <Fade from="navy" to="white" />
+        <div className="shell grid items-start gap-10 pb-14 pt-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16 lg:pb-20 lg:pt-8">
           <Evidence slug={slug} />
           <div className="flex flex-col gap-7">
             <div><h2 className="mb-2 text-xl font-semibold text-navy">{t({ en: 'The problem', id: 'Masalahnya' })}</h2><p className="text-[clamp(1.3rem,1.9vw,1.65rem)] leading-snug">{t(item.problem)}</p></div>
@@ -87,7 +89,7 @@ export default function ProjectPage({ slug }: { slug: Slug }) {
           </div>
         </div>
         {demo && (
-          <section className="bg-mist py-14 lg:py-20">
+          <section className="bg-[linear-gradient(#fff,var(--color-mist)_220px,var(--color-mist)_calc(100%-220px),#fff)] py-14 lg:py-20">
             <div className={`shell grid gap-8 ${wide ? '' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16'}`}>
               <div className="flex flex-col gap-4"><h2 className="display text-[clamp(2rem,3.6vw,3rem)] text-navy">{t(demo.heading)}</h2>{demo.note && <p className="max-w-[62ch]">{t(demo.note)}</p>}</div>
               {demo.demo}
@@ -110,7 +112,7 @@ export default function ProjectPage({ slug }: { slug: Slug }) {
           </a>
         </nav>
       </main>
-      <Contact />
+      <Contact after="white" />
     </>
   )
 }

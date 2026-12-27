@@ -6,6 +6,7 @@ import { MoreProjects } from '../sections/MoreProjects'
 import { Skills } from '../sections/Skills'
 import { Studio } from '../sections/Studio'
 import { Team } from '../sections/Team'
+import { Fade } from '../ui/Fade'
 
 export default function Home() {
   return (
@@ -13,13 +14,16 @@ export default function Home() {
       <main id="content">
         <Hero />
         <Team />
+        <Fade from="night" to="white" />
         <Studio />
+        <Fade from="white" to="night" />
         <Goalkeeper />
+        <Fade from="night" to="mist" />
         <MoreProjects />
         <About />
         <Skills />
       </main>
-      <Contact />
+      <Contact after="mist" />
     </>
   )
 }
