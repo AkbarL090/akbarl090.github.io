@@ -90,13 +90,16 @@ export function createStudioScene(host: HTMLElement): StudioScene | null {
   }
   const root = build(robot as unknown as Body, scene)
 
-  let azimuth = -0.62, frame = 0
+  let azimuth = -0.62, sway = 0, rise = 0, towardX = 0, towardY = 0, frame = 0
   function draw() {
     frame = 0
-    camera.position.set(Math.cos(azimuth) * 2.75, Math.sin(azimuth) * 2.75, 0.95)
+    sway += (towardX - sway) * 0.1
+    rise += (towardY - rise) * 0.1
+    camera.position.set(Math.cos(azimuth + sway) * 2.75, Math.sin(azimuth + sway) * 2.75, 0.95 + rise)
     camera.lookAt(0, 0, 0.43)
     renderer.render(scene, camera)
     if (!canvas.isConnected) host.append(canvas)
+    if (Math.abs(towardX - sway) + Math.abs(towardY - rise) > 0.002) ask()
   }
   const ask = () => { frame ||= requestAnimationFrame(draw) }
   const observer = new ResizeObserver(() => {
@@ -118,6 +121,16 @@ export function createStudioScene(host: HTMLElement): StudioScene | null {
     grip = event.clientX
     ask()
   })
+  // Kamera sedikit bergeser mengikuti kursor supaya bentuk robot terasa tiga dimensi.
+  if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    host.addEventListener('pointermove', (event) => {
+      const box = host.getBoundingClientRect()
+      towardX = (0.5 - (event.clientX - box.left) / box.width) * 0.55
+      towardY = ((event.clientY - box.top) / box.height - 0.5) * 0.5
+      ask()
+    })
+    host.addEventListener('pointerleave', () => { towardX = towardY = 0; ask() })
+  }
   const drop = () => { grip = null }
   canvas.addEventListener('pointerup', drop)
   canvas.addEventListener('pointercancel', drop)
