@@ -1,30 +1,49 @@
-# Match Notebook · Muhammad Akbar Iqvi
+# Portfolio Muhammad Akbar Iqvi
 
-Phase 5 · Portfolio engineering interaktif berbahasa Inggris. Homepage memperkenalkan Akbar melalui potret, pekerjaan di Barelang FC, dan perjalanan robotika sejak 2024. Lima studi kasus memiliki URL sendiri. Tiga demo menjelaskan keputusan keeper, estimasi pose, dan kemiringan bidang dengan data sintetis.
-
-Tambahan 25 Desember 2026: studi keenam, [Robo Soccer Arena 3D](https://robo-soccer-arena.web.app), game sepak bola robot di browser. Halamannya ada di /work/robo-soccer-arena.
+Situs portofolio dua bahasa: https://akbarl090.github.io (Inggris) dan https://akbarl090.github.io/id/ (Indonesia).
 
 ## Menjalankan
 
-Gunakan Node.js 22.23.5, lalu jalankan dari root checkout.
+Perlu Node.js 22.12 atau lebih baru.
 
-| Langkah | Windows PowerShell | Ubuntu |
-| --- | --- | --- |
-| Instal versi terkunci | npm.cmd ci --cache .local/npm | npm ci --cache .local/npm |
-| Development | npm.cmd run dev | npm run dev |
-| Typecheck dan build | npm.cmd run build | npm run build |
-| Preview build | npm.cmd run preview -- --port 4173 --strictPort | npm run preview -- --port 4173 --strictPort |
+| Perintah | Kegunaan |
+| --- | --- |
+| `npm ci` | Memasang dependensi sesuai lockfile |
+| `npm run dev` | Mode pengembangan di http://127.0.0.1:5173 |
+| `npm run lint` | Memeriksa kode |
+| `npm run build` | Typecheck, build, dan menulis HTML penuh untuk semua halaman |
+| `npm run preview -- --port 4173 --strictPort` | Membuka hasil build |
+| `npm run qa` | Menguji hasil build saat preview aktif |
 
-Buka http://127.0.0.1:4173 untuk preview produksi. Mode development biasanya memakai port 5173. Gunakan terminal kedua untuk QA saat preview aktif.
+Di Windows PowerShell gunakan `npm.cmd`. Untuk QA, pasang browser sekali dengan `npx playwright install chromium`, atau arahkan `CHROMIUM_PATH` ke Chrome atau Edge yang sudah ada.
 
-## Review
+## Mengubah isi
 
-Arahkan pointer, fokuskan atau ketuk penanda 01 di atas goalkeeper kuning. Anotasi menghubungkan foto lineup ke studi strategi. Gerakkan pointer pada hero dan pilih **Full view**. Buka timestamp pada featured story untuk melihat frame rekaman, lalu gunakan slider keeper. Dari Selected Work, coba urutan partikel pada halaman localization dan ubah normal bidang pada halaman depth. Pada mobile dan reduced motion, framing foto lineup tetap dapat diganti.
+| Yang diubah | Berkas |
+| --- | --- |
+| Kontak, menu, perjalanan, keahlian | `src/content/site.ts` |
+| Teks proyek, teknologi, tautan | `src/content/projects.ts` |
+| Warna dan huruf | `src/styles/main.css` |
+| Foto dan video | `public/media` |
 
-- [Handoff Windows dan Ubuntu](docs/DEVELOPMENT_HANDOFF.md)
-- [Asal media dan batas klaim](docs/media-evidence.md)
-- [Perbandingan Phase 4–5](review/phase5/comparison-1440.png) dan [rekaman interaksi](review/phase5/hero-and-motion.webm)
-- [Laporan QA](review/QA.md)
-- [Desktop](review/home-1440.png) dan [mobile](review/mobile-390.png)
+Setiap teks punya versi `en` dan `id`. TypeScript menolak build bila salah satunya kosong dari struktur.
 
-Semua turunan media untuk menjalankan situs tersedia di public/media. Arsip riset pribadi tetap disimpan lokal. Hak publikasi foto, footage dan potret perlu diperiksa pemilik sebelum distribusi publik, termasuk sebelum menjadikan repositori GitHub publik.
+## Susunan kode
+
+- `src/sections` memuat bagian beranda, `src/pages` memuat halaman, dan `src/projects` memuat demo tiap proyek.
+- `src/robot/turntable.ts` memutar robot dari 72 gambar di `public/robot`. Desktop memakai 72 gambar, ponsel 36.
+- `src/field` adalah lapangan titik di hero dan kontak (WebGL2 tanpa pustaka). Kursor menggiring bola, klik menendang, dan robot menoleh ke bola lewat gambar putarannya. Tombol Jeda menghentikan gambar.
+- `src/robot/cloud.ts` menyusun robot dari titik di bagian keahlian. Titiknya diambil dari foto `front.webp`, bukan dari model 3D.
+- `src/ui/Fade.tsx` adalah peralihan warna antar bagian. Setiap pergantian dari gelap ke terang atau sebaliknya memakainya.
+- `src/motion/depth.ts` memberi kedalaman pada foto saat kursor lewat.
+- `src/studio` adalah versi browser BFC Motion Studio. Three.js baru dimuat saat demo mendekati layar.
+- `src/motion/scroll.ts` memakai GSAP untuk garis dan foto. Tidak berjalan pada mode reduced motion.
+- `scripts/prerender.mjs` menulis HTML, sitemap, robots, 404, dan pengalihan alamat lama.
+
+## Model robot
+
+Model 3D robot FIRA milik tim Barelang FC dan hanya boleh dilihat. Repositori ini publik, jadi STL, URDF, dan arsip robot tidak boleh dimasukkan. `.gitignore` menolaknya. Yang diterbitkan hanya gambar hasil render.
+
+## Penerbitan
+
+Setiap push ke `main` menjalankan lint dan build, lalu menerbitkan situs ke GitHub Pages. Asal media dan batas klaim tercatat di [docs/media-evidence.md](docs/media-evidence.md).

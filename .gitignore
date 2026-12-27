@@ -1,13 +1,21 @@
 node_modules/
 dist/
+dist-ssr/
 .local/
 recovery/
 references/
-docs/PROFILE_AND_EVIDENCE.md
-docs/ASSET_AUDIT.md
-docs/ART_DIRECTION.md
 *.zip
 *.pdf
 *.pem
 *.key
 .env*
+
+# Model robot tim hanya boleh dilihat. Jangan pernah masuk ke repositori publik ini.
+*.stl
+*.STL
+*.msh
+*.step
+*.urdf
+*.glb
+*.gltf
+AdulSize*/
