@@ -1,5 +1,6 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { startDepth } from './depth'
 
 /**
  * Dua gerakan saja: garis digambar dan foto dibuka saat masuk layar.
@@ -7,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
  */
 export function startScrollMotion() {
   gsap.registerPlugin(ScrollTrigger)
+  startDepth()
   const media = gsap.matchMedia()
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const below = (selector: string) => gsap.utils.toArray<HTMLElement>(selector).filter((element) => element.getBoundingClientRect().top > innerHeight)
