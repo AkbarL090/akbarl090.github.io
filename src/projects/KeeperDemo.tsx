@@ -1,4 +1,4 @@
-import { useState, type PointerEvent } from 'react'
+import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { useSite } from '../content/text'
 import { Slider } from '../ui/Slider'
 
@@ -17,26 +17,49 @@ export function KeeperDemo({ dark = true }: { dark?: boolean }) {
     : ahead > 0 ? { en: 'Advance within the area', id: 'Maju di dalam area' }
     : { en: 'Hold position', id: 'Tahan posisi' }
 
-  function place(event: PointerEvent<SVGSVGElement>) {
-    const matrix = event.currentTarget.getScreenCTM()
-    if (!matrix) return
-    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse())
-    setBall({ x: clamp(point.x, 12, 468), y: clamp(point.y, 12, 228) })
+  const scene = useRef<HTMLDivElement>(null)
+  /** Koordinat lokal tetap benar walau lapangan dimiringkan. */
+  function place({ currentTarget, nativeEvent }: PointerEvent<HTMLDivElement>) {
+    setBall({ x: clamp((nativeEvent.offsetX / currentTarget.offsetWidth) * 480, 12, 468), y: clamp((nativeEvent.offsetY / currentTarget.offsetHeight) * 240, 12, 228) })
   }
+  function sway(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== 'mouse' || event.buttons) return
+    const box = event.currentTarget.getBoundingClientRect()
+    scene.current?.style.setProperty('--sway', String(((event.clientX - box.left) / box.width) * 2 - 1))
+    scene.current?.style.setProperty('--nod', String(((event.clientY - box.top) / box.height) * 2 - 1))
+  }
+  const at = (x: number, y: number): CSSProperties => ({ left: `${(x / 480) * 100}%`, top: `${(y / 240) * 100}%` })
   const muted = dark ? 'text-[#d9dce1]' : 'text-ink'
   return (
     <div className="flex flex-col gap-5" data-keeper>
-      <svg
-        viewBox="0 0 480 240" role="img" aria-label={t({ en: 'Pitch seen from above with a goalkeeper and a ball you can drag', id: 'Lapangan dari atas dengan kiper dan bola yang bisa digeser' })}
-        className="block w-full cursor-crosshair touch-pan-y bg-navy"
-        onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); place(event) }}
-        onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) place(event) }}
-      >
-        <rect x="12" y="57" width="90" height="126" fill="#3a7ca5" fillOpacity=".38" />
-        <g fill="none" stroke="#8392aa"><rect x="12" y="12" width="456" height="216" /><path d="M240 12v216M12 57h90v126H12M468 57h-90v126h90" /><circle cx="240" cy="120" r="39" /></g>
-        <line x1={keeper} y1="120" x2={ball.x} y2={ball.y} stroke="#f5f5f5" strokeDasharray="4 4" />
-        <circle cx={keeper} cy="120" r="9" fill="#f2b61b" /><circle cx={ball.x} cy={ball.y} r="7" fill="#f26a1b" />
-      </svg>
+      <div className="pitch3d bg-navy" onPointerMove={sway} onPointerLeave={() => { scene.current?.style.setProperty('--sway', '0'); scene.current?.style.setProperty('--nod', '0') }}>
+        <div ref={scene} className="pitch3d-plane" role="img" aria-label={t({ en: 'Pitch in perspective with a goalkeeper and a ball you can drag', id: 'Lapangan dalam perspektif dengan kiper dan bola yang bisa digeser' })}>
+          <svg viewBox="0 0 480 240" aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
+            <rect width="480" height="240" fill="#22304a" />
+            {[1, 3, 5, 7].map((stripe) => <rect key={stripe} x={stripe * 60} width="60" height="240" fill="#263654" />)}
+            <rect x="12" y="57" width="90" height="126" fill="#3a7ca5" fillOpacity=".42" />
+            <g fill="none" stroke="#c9d1dd" strokeWidth="1.4"><rect x="12" y="12" width="456" height="216" /><path d="M240 12v216M12 57h90v126H12M468 57h-90v126h90" /><circle cx="240" cy="120" r="39" /></g>
+            <circle cx={keeper} cy="120" r={SAVE_DISTANCE} fill="#f2b61b" fillOpacity={distance < SAVE_DISTANCE ? 0.3 : 0.08} stroke="#f2b61b" strokeDasharray="3 4" />
+            <line x1={keeper} y1="120" x2={ball.x} y2={ball.y} stroke="#f5f5f5" strokeWidth="1.6" strokeDasharray="5 4" />
+            <ellipse cx={ball.x} cy={ball.y} rx="8" ry="6" fill="#0b1220" fillOpacity=".55" /><ellipse cx={keeper} cy="120" rx="12" ry="8" fill="#0b1220" fillOpacity=".5" />
+          </svg>
+          <span className="goal3d" style={{ left: '2.5%' }} /><span className="goal3d" style={{ left: '97.5%' }} />
+          <span className="stand3d" style={at(keeper, 120)}>
+            <svg viewBox="0 0 60 96" aria-hidden="true" className="w-[6.6cqw]">
+              <path d="M19 62h8v30H15v-5l4-3zM33 62h8v22l4 3v5H33z" fill="#1b263b" stroke="#c9d1dd" />
+              <path d="M12 34 4 56l5 3 9-17zM48 34l8 22-5 3-9-17z" fill="#e9edf1" />
+              <rect x="13" y="29" width="34" height="34" rx="3" fill="#f2b61b" /><path d="M28 39l4-3v20" fill="none" stroke="#1b263b" strokeWidth="4" />
+              <rect x="19" y="5" width="22" height="20" rx="5" fill="#e9edf1" /><rect x="22" y="11" width="16" height="7" rx="3" fill="#131b2b" /><rect x="27" y="24" width="6" height="6" fill="#8392aa" />
+            </svg>
+          </span>
+          <span className="stand3d ball3d" style={at(ball.x, ball.y)}><i /></span>
+          <div
+            className="absolute inset-0 cursor-crosshair touch-pan-y"
+            onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); place(event) }}
+            onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) place(event) }}
+          />
+        </div>
+      </div>
       <p aria-live="polite" className="text-[clamp(1.6rem,3vw,2.5rem)] font-semibold leading-tight [font-stretch:112%]">{t(decision)}</p>
       <div className="grid gap-x-8 gap-y-3 sm:grid-cols-3">
         <Slider label={t({ en: 'Keeper from goal', id: 'Kiper dari gawang' })} min={12} max={130} value={keeper} onChange={setKeeper} />
