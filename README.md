@@ -32,6 +32,10 @@ Setiap teks punya versi `en` dan `id`. TypeScript menolak build bila salah satun
 
 - `src/sections` memuat bagian beranda, `src/pages` memuat halaman, dan `src/projects` memuat demo tiap proyek.
 - `src/robot/turntable.ts` memutar robot dari 72 gambar di `public/robot`. Desktop memakai 72 gambar, ponsel 36.
+- `src/field` adalah lapangan titik di hero dan kontak (WebGL2 tanpa pustaka). Kursor menggiring bola, klik menendang, dan robot menoleh ke bola lewat gambar putarannya. Tombol Jeda menghentikan gambar.
+- `src/robot/cloud.ts` menyusun robot dari titik di bagian keahlian. Titiknya diambil dari foto `front.webp`, bukan dari model 3D.
+- `src/ui/Fade.tsx` adalah peralihan warna antar bagian. Setiap pergantian dari gelap ke terang atau sebaliknya memakainya.
+- `src/motion/depth.ts` memberi kedalaman pada foto saat kursor lewat.
 - `src/studio` adalah versi browser BFC Motion Studio. Three.js baru dimuat saat demo mendekati layar.
 - `src/motion/scroll.ts` memakai GSAP untuk garis dan foto. Tidak berjalan pada mode reduced motion.
 - `scripts/prerender.mjs` menulis HTML, sitemap, robots, 404, dan pengalihan alamat lama.

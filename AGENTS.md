@@ -9,7 +9,7 @@ Bilingual robotics portfolio for Muhammad Akbar Iqvi. Collaboration and reports 
 - Robot number 1 (yellow) is the one the owner handled at RoboCup. The turntable robot is a new adult-size robot in development for FIRA. Keep that distinction in captions.
 - Label teaching demos as illustrative.
 - No SaaS templates, glass cards, purple gradients, percentage skill bars or stock images.
-- Keep keyboard access, visible focus, contrast, reduced motion, and full content without JavaScript or WebGL. Scenes draw on demand and stop when idle.
+- Keep keyboard access, visible focus, contrast, reduced motion, and full content without JavaScript or WebGL. Scenes draw on demand and stop when idle. The particle pitch is the one exception: it keeps moving while visible, so it must keep its pause button, stop off screen, and dim points behind text marked `data-quiet`.
 - Lint, build and `npm run qa` must pass before publishing. Publishing means a push to `main`, and needs the owner's approval.
 
 ## Where things are
