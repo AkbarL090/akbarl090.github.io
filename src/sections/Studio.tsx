@@ -11,7 +11,7 @@ export function Studio() {
     { en: 'With Barelang FC I also contributed to get-up, kicking and diving motions, and to archery motion for FIRA.', id: 'Bersama Barelang FC saya juga berkontribusi pada gerakan bangun, menendang, dan diving, serta gerakan panahan untuk FIRA.' },
   ]
   return (
-    <section id="studio" className="bg-white py-18 lg:py-20">
+    <section id="studio" className="bg-white pb-12 pt-6 lg:pb-14 lg:pt-8">
       <div className="shell flex flex-col gap-10 lg:gap-12">
         <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14">
           <h2 className="display text-[clamp(2.8rem,7.6vw,6.6rem)] text-navy">BFC Motion Studio</h2>

@@ -7,7 +7,7 @@ export function Goalkeeper() {
   const { t, page, asset } = useSite()
   const item = project('goalkeeper')
   return (
-    <section id="goalkeeper" className="bg-ink py-18 text-mist lg:py-20">
+    <section id="goalkeeper" className="bg-night pb-10 pt-8 text-mist lg:pb-12 lg:pt-10">
       <div className="shell grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-18">
         <div className="flex flex-col gap-6">
           <h2 className="display text-[clamp(2.6rem,5vw,4.2rem)]">{t(item.title)}</h2>

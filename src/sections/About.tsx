@@ -4,7 +4,7 @@ import { useSite } from '../content/text'
 export function About() {
   const { t, asset } = useSite()
   return (
-    <section id="about" className="bg-white py-18 lg:py-20">
+    <section id="about" className="@container overflow-x-clip bg-[linear-gradient(var(--color-mist),#fff_320px,#fff_calc(100%-320px),var(--color-mist))] py-18 lg:py-20">
       <div className="mx-auto grid max-w-[1440px] items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-14 lg:pl-16">
         <img src={asset('media/akbar.webp')} width={274} height={474} loading="lazy" className="order-2 mx-5 w-[270px] lg:order-1 lg:mx-0 lg:w-[290px]" alt={t({ en: `${owner} in the Barelang FC team shirt, arms crossed`, id: `${owner} mengenakan seragam tim Barelang FC dengan tangan bersilang` })} />
         <div className="flex flex-col gap-7 lg:order-2">
@@ -13,7 +13,7 @@ export function About() {
             en: 'I study Robotics Engineering in the Electrical Engineering department at Politeknik Negeri Batam. Working on the goalkeeper gave me a question I could test on the field, and it led me to localization, depth vision and motion tools.',
             id: 'Saya kuliah di Program Studi Rekayasa Robotika, Jurusan Elektro, Politeknik Negeri Batam. Mengerjakan kiper memberi saya pertanyaan yang bisa diuji di lapangan, lalu membawa saya ke lokalisasi, depth vision, dan alat penyusun gerakan.',
           })}</p>
-          <div data-open><img src={asset('media/incheon.webp')} width={1080} height={727} loading="lazy" className="aspect-[2.05] w-full object-cover object-[50%_30%]" alt={t({ en: 'The Barelang FC team with its banner at RoboCup in Incheon', id: 'Tim Barelang FC dengan benderanya di RoboCup Incheon' })} /></div>
+          <div data-open data-depth className="depth lg:mr-[min(0px,calc((1440px-100cqw)/2))]"><img src={asset('media/incheon.webp')} width={1080} height={727} loading="lazy" className="aspect-[2.05] w-full object-cover object-[50%_30%]" alt={t({ en: 'The Barelang FC team with its banner at RoboCup in Incheon', id: 'Tim Barelang FC dengan benderanya di RoboCup Incheon' })} /></div>
         </div>
       </div>
       <div className="shell" id="journey">
