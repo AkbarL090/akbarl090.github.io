@@ -52,6 +52,7 @@ try {
     }))
     assert.equal(state.lang, path.startsWith('/id/') ? 'id' : 'en')
     assert.equal(state.h1, 1, `${path} harus punya satu h1`)
+    if (path === '/') assert.equal(await page.locator('[data-fade]').count(), 4)
     assert.deepEqual(state.broken, [], `${path} gambar rusak`)
     assert.ok(state.shift < 0.05, `${path} layout shift ${state.shift}`)
     await page.addScriptTag({ content: axe })
@@ -103,6 +104,27 @@ try {
     assert.equal(idle, 0)
     passed('Robot berputar dengan seret, slider, dan keyboard, lalu berhenti menggambar saat diam')
 
+    await slider.fill('0')
+    await page.locator('.hero [data-pitch=ready]').waitFor({ state: 'attached' })
+    const facing = async (x) => { await page.mouse.move(x, 640, { steps: 6 }); await page.waitForTimeout(2600); return ((await frame()) + 36) % 72 - 36 }
+    const [left, right] = [await facing(560), await facing(1400)]
+    assert.ok(left < right - 8, `robot harus menoleh ke bola: ${left} dan ${right}`)
+    const hero = page.locator('.hero')
+    await page.mouse.click(600, 640); await hero.getByText('1 goal', { exact: true }).waitFor({ timeout: 8000 })
+    await page.waitForTimeout(3500)
+    await hero.getByRole('button', { name: 'Shoot' }).press('Enter'); await hero.getByText('2 goals').waitFor({ timeout: 8000 })
+    await hero.getByRole('button', { name: 'Pause' }).click()
+    const redraws = await page.evaluate(async () => {
+      let draws = 0
+      const original = WebGL2RenderingContext.prototype.drawArrays
+      WebGL2RenderingContext.prototype.drawArrays = function (...rest) { draws++; return original.apply(this, rest) }
+      await new Promise((done) => setTimeout(done, 800))
+      return draws
+    })
+    assert.equal(redraws, 0)
+    await hero.getByRole('button', { name: 'Resume' }).click()
+    passed('Robot menoleh ke bola, klik dan tombol mencetak gol, dan jeda menghentikan gambar')
+
     await page.locator('#studio').scrollIntoViewIfNeeded()
     const studio = page.locator('[data-studio]')
     await studio.scrollIntoViewIfNeeded()
@@ -124,7 +146,17 @@ try {
     await keeper.getByLabel('Keeper from goal').fill('66')
     await keeper.getByLabel('Ball from goal').fill('80')
     await keeper.getByText('Prepare to save').waitFor()
-    passed('Demo kiper: mundur dan bersiap menyelamatkan')
+    await keeper.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(300)
+    const plane = await keeper.locator('.cursor-crosshair').boundingBox()
+    await page.mouse.move(plane.x + plane.width * 0.6, plane.y + plane.height * 0.55); await page.waitForTimeout(500)
+    await page.mouse.down(); await page.mouse.up()
+    const placed = Number(await keeper.getByLabel('Ball from goal').inputValue())
+    assert.ok(placed > 220 && placed < 380, `bola mengikuti kursor di lapangan miring: ${placed}`)
+    passed('Demo kiper: mundur, bersiap menyelamatkan, dan bola mengikuti klik')
+
+    await page.locator('#skills').scrollIntoViewIfNeeded()
+    await page.locator('[data-cloud=ready]').waitFor({ timeout: 10000 })
+    passed('Robot titik di bagian keahlian')
 
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(800)
     await page.getByRole('link', { name: 'Bahasa Indonesia' }).click()
