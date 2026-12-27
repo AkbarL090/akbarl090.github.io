@@ -34,12 +34,23 @@
   padding-inline: 1.25rem;
   @media (width >= 64rem) { padding-inline: 4rem; }
 }
+/* Langit di atas lapangan titik, terang di garis cakrawala. */
+@utility floodlit {
+  background: radial-gradient(70% 38% at 62% 42%, #33507a 0%, #33507a00 100%), linear-gradient(#111a2a, #1b263b 46%, #131b2b);
+}
 /* Grid gambar teknik di belakang panggung robot. */
 @utility stage {
   background-color: var(--color-navy);
   background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
   background-size: 80px 80px;
   background-position: 64px 0;
+}
+
+/* Garis grid menghilang sebelum gradien dimulai. */
+@utility fade-grid {
+  background-image: linear-gradient(transparent 55%, var(--color-navy)), linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+  background-size: 100% 100%, 80px 80px, 80px 80px;
+  background-position: 0 0, 64px 0, 64px 0;
 }
 
 @layer base {
@@ -57,6 +68,35 @@
   .link { text-decoration-line: underline; }
   .link:hover { text-decoration-thickness: 3px; }
 }
+
+/* Lapangan miring pada demo kiper. Kiper, bola, dan gawang berdiri di atasnya. */
+.pitch3d { position: relative; overflow: hidden; aspect-ratio: 2 / 1.08; perspective: 1000px; perspective-origin: 50% 0; container-type: inline-size; }
+.pitch3d-plane {
+  --sway: 0; --nod: 0; --turn: calc(17deg - var(--sway) * 9deg);
+  position: absolute; left: 11.5%; top: 14%; width: 77%; aspect-ratio: 2; transform-style: preserve-3d;
+  transform: rotateX(calc(52deg - var(--nod) * 6deg)) rotateZ(var(--turn));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pitch3d-plane > span { position: absolute; pointer-events: none; transform-style: preserve-3d; }
+/* Kiper dan bola selalu menghadap kamera. */
+.stand3d > * { position: absolute; bottom: 0; left: 0; max-width: none; transform-origin: 50% 100%; transform: translateX(-50%) rotateZ(calc(var(--turn) * -1)) rotateX(-82deg); }
+.ball3d i { width: 3.4cqw; height: 3.4cqw; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #ffd1b0, #f26a1b 42%, #97360a); }
+.goal3d { top: 35%; height: 30%; width: 0; }
+.goal3d::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 9cqw; transform-origin: 0 50%; transform: rotateY(-90deg);
+  border: 0.55cqw solid #f5f5f5; border-left: 0;
+  background: repeating-linear-gradient(0deg, #ffffff4d 0 1px, transparent 1px 1.1cqw), repeating-linear-gradient(90deg, #ffffff4d 0 1px, transparent 1px 1.1cqw);
+}
+
+/* Foto tim larut ke warna lapangan di sekelilingnya. */
+.melt { mask: linear-gradient(transparent, #000 20%, #000 80%, transparent) intersect, linear-gradient(90deg, #000 78%, transparent); }
+@media (width < 64rem) { .melt { mask: linear-gradient(transparent, #000 14%, #000 84%, transparent); } }
+
+/* Foto berkedalaman: isi bergeser melawan kursor di dalam bingkainya, label mengambang di depannya. */
+.depth { overflow: hidden; }
+.depth > img, .depth > video { transform: translate3d(calc(var(--px, 0) * -1.6%), calc(var(--py, 0) * -1.6%), 0) scale(1.05); }
+.afloat { transform: translate3d(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 12px), 0); }
+.tilt { transform: perspective(800px) rotateY(calc(var(--px, 0) * 13deg)) rotateX(calc(var(--py, 0) * -13deg)) scale(calc(1 + var(--on, 0) * 0.05)); }
 
 .hero { --h: min(122vw, 620px); }
 @media (width >= 64rem) { .hero { --h: clamp(700px, 59vw, 850px); --edge: clamp(8px, 8px + (100vw - 1024px) * 0.135, 64px); } }
